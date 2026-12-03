@@ -1,0 +1,35 @@
+#!/bin/bash
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: Apache-2.0
+
+set -e
+
+APP_DIR="/usr/share/kvm-config-tool"
+
+# Ensure all tuning scripts are executable
+find /usr/share/kvm-config-tool -name "*.sh" -exec chmod +x {} \;
+
+# Allow the installing user to start the backend server and stop it without
+# a password prompt (required for the Desktop-icon launch path where no
+# terminal is available for sudo authentication).
+SUDOERS_FILE="/etc/sudoers.d/kvm-config-tool"
+SERVER_JS="$APP_DIR/server/index.mjs"
+NODE_BIN="/usr/bin/node"
+INSTALLING_USER="${SUDO_USER:-$(logname 2>/dev/null || echo '')}"
+if [ -n "$INSTALLING_USER" ] && [ "$INSTALLING_USER" != "root" ]; then
+    cat > "$SUDOERS_FILE" << EOF
+# KVM Config Tool: passwordless server management for $INSTALLING_USER
+$INSTALLING_USER ALL=(ALL) NOPASSWD: $NODE_BIN $SERVER_JS ""
+$INSTALLING_USER ALL=(ALL) NOPASSWD: /usr/bin/pkill -f $SERVER_JS
+$INSTALLING_USER ALL=(ALL) NOPASSWD: /usr/bin/pkill -9 -f $SERVER_JS
+EOF
+    chmod 0440 "$SUDOERS_FILE"
+    visudo -c -f "$SUDOERS_FILE" 2>/dev/null || rm -f "$SUDOERS_FILE"
+fi
+
+echo "KVM Config Tool installed successfully."
+echo "Launch from your application menu or run: kvm-config-tool"
+echo ""
+echo "Note: System-level operations (kernel parameter changes, cgroup management)"
+echo "require root privileges. The launcher will prompt for authentication."

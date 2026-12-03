@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=KVM Config Tool
+GenericName=KVM Configuration Tool
+Comment=Real-time KVM Configuration for Robotics Workloads
+Exec=kvm-config-tool
+Icon=kvm-config-tool
+Terminal=false
+StartupNotify=true
+Categories=System;Settings;
+Keywords=kvm;virtualization;realtime;robotics;cpu;cgroup;
