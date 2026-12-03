@@ -78,6 +78,19 @@ AI Suite; partner listings do not imply validation.
 **ASRock Industrial RBK-100**
 <br><small>Robotics-in-a-Box<br>Intel® Core™ Ultra Series 3 Processors</small>
 :::
+
+:::{grid-item-card}
+:img-top: ../images/adv-mio5381.png
+:img-alt: Advantech MIO-5381 SBC
+:class-card: development-kit-card
+:link: https://www.advantech.com/en-us/products/bc6786b7-b69b-4fdd-9b63-79180dbd5dcb/mio-5381/mod_754471e8-aeff-493c-95b0-9eea2652e4ea
+:link-alt: Advantech MIO-5381 SBC Product Page
+:text-align: center
+
+**Advantech MIO-5381**
+<br><small>Intel® Core™ Ultra Processors<br>Intel® Core™ Processors</small>
+:::
+
 ::::
 
 ## Supported Operating Systems
@@ -127,4 +140,5 @@ AAEON CEXD-INTRBL <robinson-bay/index>
 AAEON UP Nexus WCL Edge <up-nexus-wcl-edge/index>
 AAEON UP WCL Edge <up-wcl-edge/index>
 ASUS NUC 16 <asus-nuc-16/index>
+Advantech MIO-5381 <Advantech-MIO5381/index>
 :::
