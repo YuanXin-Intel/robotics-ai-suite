@@ -313,9 +313,14 @@ async function executeRules(mode) {
     if (mode === 'apply') {
       ruleActionState.value.bulkMigration = null;
       ruleActionState.value.message = t('taskGroup.messages.saved');
-      // All tasks now exist in tasks.json — mark them as persisted (read-only fields).
-      tasksByGroup.value[activeTab.value] = (tasksByGroup.value[activeTab.value] || [])
-        .map(t => ({ ...t, _persisted: true }));
+      // The request carries tasks for every group, but the backend only writes
+      // tasks.json for groups whose exec-path launcher succeeded. Mark exactly
+      // those groups' tasks as persisted (read-only fields).
+      for (const result of payload.results || []) {
+        if (!result.launcher || result.launcherError) continue;
+        tasksByGroup.value[result.group] = (tasksByGroup.value[result.group] || [])
+          .map(task => ({ ...task, _persisted: true }));
+      }
       emit('rules-saved');
     } else {
       ruleActionState.value.message = t('taskGroup.messages.dryRunDone');
