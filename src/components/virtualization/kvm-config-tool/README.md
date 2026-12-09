@@ -204,7 +204,7 @@ sudo dpkg -i kvm-config-tool_1.0.0_amd64.deb
 sudo apt-get install -f   # install any missing dependencies
 ```
 
-To launch the tool, run `sudo kvm-config-tool` (see [Starting the Tool](#starting-the-tool)). The application opens in an embedded WebKit2GTK window (no browser required). A desktop entry is also created in the application menu under **System**.
+To launch the tool, run `sudo kvm-config-tool` (see [Starting the Tool](#starting-the-tool)). The application opens in an embedded WebKit2GTK window (no browser required).
 
 ---
 

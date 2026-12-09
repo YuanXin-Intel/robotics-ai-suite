@@ -9,8 +9,6 @@ path = [
     "**/package.json",
     "**/package-lock.json",
     "**/debian/control",
-    "**/debian/*.desktop",
-    "**/debian/*.svg",
 ]
 SPDX-FileCopyrightText = "2026 Intel Corporation"
 SPDX-License-Identifier = "Apache-2.0"

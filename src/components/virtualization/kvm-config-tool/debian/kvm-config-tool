@@ -5,7 +5,17 @@
 #
 # KVM Config Tool launcher
 # Starts the backend server and opens the UI in an embedded WebKit2GTK window.
+# Must be run as root (sudo kvm-config-tool); the UI window is opened as the
+# invoking user.
 #
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "ERROR: kvm-config-tool must be run as root. Start it with:" >&2
+    echo "" >&2
+    echo "    sudo kvm-config-tool" >&2
+    echo "" >&2
+    exit 1
+fi
 
 APP_DIR="/usr/share/kvm-config-tool"
 PORT=4173
@@ -59,7 +69,7 @@ if [ -z "$NODE" ]; then
     cat >&2 <<'EOF'
 
 The nodejs package in the Ubuntu 22.04 archive is 12.x and cannot be used.
-Install Node.js 22 LTS from NodeSource, then run kvm-config-tool again:
+Install Node.js 22 LTS from NodeSource, then run sudo kvm-config-tool again:
 
     curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
     sudo apt install -y nodejs
@@ -68,14 +78,13 @@ EOF
     exit 1
 fi
 
-# Full path so the sudoers rule installed by postinst matches exactly.
 SERVER_JS="$APP_DIR/server/index.mjs"
 
 # ---------------------------------------------------------------------------
-# Stop any existing server on this port (it runs as root, needs sudo).
+# Stop any existing server instance.
 # Use a specific pattern that won't accidentally match the current shell.
 # ---------------------------------------------------------------------------
-sudo pkill -f "$SERVER_JS" 2>/dev/null || pkill -f "$SERVER_JS" 2>/dev/null || true
+pkill -f "$SERVER_JS" 2>/dev/null || true
 sleep 1
 
 # ---------------------------------------------------------------------------
@@ -83,7 +92,7 @@ sleep 1
 # It listens on 0.0.0.0:4173 and serves both the UI and the /api endpoints.
 # ---------------------------------------------------------------------------
 cd "$APP_DIR" || exit 1
-sudo "$NODE" "$SERVER_JS" &
+"$NODE" "$SERVER_JS" &
 SERVER_PID=$!
 
 # Wait up to 10 s for the server to become ready

@@ -22,8 +22,6 @@ deb: build
 	rm -rf $(DEB_DIR)
 	mkdir -p $(DEB_DIR)/DEBIAN
 	mkdir -p $(DEB_DIR)$(INSTALL_DIR)
-	mkdir -p $(DEB_DIR)/usr/share/applications
-	mkdir -p $(DEB_DIR)/usr/share/pixmaps
 	mkdir -p $(DEB_DIR)/usr/bin
 
 	# Application files: pre-built frontend + dependency-free Node.js backend.
@@ -42,10 +40,8 @@ deb: build
 	cp debian/prerm    $(DEB_DIR)/DEBIAN/prerm
 	chmod 755 $(DEB_DIR)/DEBIAN/postinst $(DEB_DIR)/DEBIAN/prerm
 
-	# Launcher and desktop integration
-	install -m 755 debian/$(PACKAGE_NAME)          $(DEB_DIR)/usr/bin/$(PACKAGE_NAME)
-	install -m 644 debian/$(PACKAGE_NAME).desktop   $(DEB_DIR)/usr/share/applications/
-	install -m 644 debian/$(PACKAGE_NAME).svg       $(DEB_DIR)/usr/share/pixmaps/ 2>/dev/null || true
+	# Launcher
+	install -m 755 debian/$(PACKAGE_NAME) $(DEB_DIR)/usr/bin/$(PACKAGE_NAME)
 
 	dpkg-deb --build --root-owner-group $(DEB_DIR)
 	@echo ""
@@ -60,13 +56,11 @@ install: build
 	install -m 644 server/api.mjs server/index.mjs $(DESTDIR)$(INSTALL_DIR)/server/
 	install -m 755 open_ui.py $(DESTDIR)$(INSTALL_DIR)/
 	install -m 755 debian/$(PACKAGE_NAME) $(DESTDIR)/usr/bin/$(PACKAGE_NAME)
-	install -m 644 debian/$(PACKAGE_NAME).desktop $(DESTDIR)/usr/share/applications/
 
 ## Uninstall (direct install only)
 uninstall:
 	rm -rf $(INSTALL_DIR)
 	rm -f /usr/bin/$(PACKAGE_NAME)
-	rm -f /usr/share/applications/$(PACKAGE_NAME).desktop
 
 ## Remove build artifacts
 clean:

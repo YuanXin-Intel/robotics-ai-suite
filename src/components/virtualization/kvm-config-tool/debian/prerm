@@ -9,7 +9,7 @@ set -e
 pkill -f "/usr/share/kvm-config-tool/server/index.mjs" 2>/dev/null || true
 sleep 1
 
-# Remove the sudoers rule added by postinst
+# Remove the passwordless sudoers rule installed by earlier builds, if present
 rm -f /etc/sudoers.d/kvm-config-tool
 
 # Remove kvm-tool-managed slice unit files and their set-property drop-ins
