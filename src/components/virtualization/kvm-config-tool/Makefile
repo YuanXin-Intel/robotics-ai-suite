@@ -46,7 +46,7 @@ deb: build
 	dpkg-deb --build --root-owner-group $(DEB_DIR)
 	@echo ""
 	@echo "Package built: $(DEB_FILE)"
-	@echo "Install with:  sudo dpkg -i $(DEB_FILE)"
+	@echo "Install with:  sudo apt-get install -f ./$(DEB_FILE)"
 
 ## Install directly without deb packaging
 install: build

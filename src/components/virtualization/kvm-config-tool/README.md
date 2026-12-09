@@ -197,11 +197,10 @@ runtime the tool needs Node.js 18 or later and no npm packages.
 
 ## Installation (from Debian Package)
 
-Build the package as described in [Build the Debian Package](#build-the-debian-package), then install it:
+Build the package as described in [Build the Debian Package](#build-the-debian-package), then install it with APT, which also installs its dependencies:
 
 ```bash
-sudo dpkg -i kvm-config-tool_1.0.0_amd64.deb
-sudo apt-get install -f   # install any missing dependencies
+sudo apt-get install -f ./kvm-config-tool_*.deb
 ```
 
 To launch the tool, run `sudo kvm-config-tool` (see [Starting the Tool](#starting-the-tool)). The application opens in an embedded WebKit2GTK window (no browser required).
