@@ -5,6 +5,8 @@
 
 set -e
 
+#DEBHELPER#
+
 APP_DIR="/usr/share/kvm-config-tool"
 
 # Ensure all tuning scripts are executable

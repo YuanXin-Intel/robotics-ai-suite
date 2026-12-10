@@ -9,7 +9,18 @@ dist/
 
 # Deb build artifacts
 *.deb
+*.buildinfo
+*.changes
+output/
 kvm-config-tool_*/
+
+# debhelper build files
+debian/.debhelper/
+debian/kvm-config-tool/
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/debhelper-build-stamp
 
 # npm license report (npm run license:report)
 license-report-production.json

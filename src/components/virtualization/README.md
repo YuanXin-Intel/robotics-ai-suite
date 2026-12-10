@@ -17,7 +17,7 @@ Tools for running robotics and real-time workloads next to KVM virtual machines 
 ```bash
 cd src/components/virtualization
 make build           # npm install + build the KVM Config Tool frontend
-make package         # build kvm-config-tool_<version>_amd64.deb
+make package         # build the Debian package into kvm-config-tool/output/
 make license-check   # REUSE license compliance check (requires Docker)
 ```
 

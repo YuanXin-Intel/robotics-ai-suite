@@ -127,8 +127,9 @@ src/components/virtualization/kvm-config-tool/
 ├── index.html               # Application HTML template
 ├── vite.config.js           # Vite build/dev config (dev server mounts server/api.mjs)
 ├── package.json             # npm dependencies and scripts
-├── debian/                  # Debian packaging files
-├── Makefile                 # Build and packaging system
+├── debian/                  # Debian source package (control, rules, changelog, maintainer scripts)
+├── packaging/               # Files installed by the package (kvm-config-tool launcher)
+├── Makefile                 # Build, install and packaging targets
 └── start_server.sh          # Quick server launcher
 ```
 
@@ -181,17 +182,28 @@ npm run build
 
 ### Build the Debian Package
 
-```bash
-# Install build tools
-sudo apt-get install dpkg-dev
+The package is built with `dpkg-buildpackage` from the sources in `debian/`.
+Install the build tools and make sure Node.js 20 or later is available (see
+[Prerequisites](#prerequisites)); the build downloads the npm dependencies, so
+it needs network access:
 
-# Build the deb (runs npm install + npm run build automatically)
+```bash
+sudo apt-get install dpkg-dev debhelper
+
+# Build the package (compiles the frontend, then runs dpkg-buildpackage)
 make deb
 ```
+
+The package is written to `output/kvm-config-tool_<version>_amd64.deb`. The
+version is taken from the first entry of `debian/changelog`; add a new entry
+there to release a new version.
 
 The package contains only the built frontend (`_build/`) and the backend in
 `server/`; `node_modules/` is used at build time only and is not shipped. At
 runtime the tool needs Node.js 18 or later and no npm packages.
+
+> `dpkg-buildpackage` cleans the source tree first, which removes `node_modules/`
+> and `_build/`. Run `npm install` again before using `npm run dev`.
 
 ---
 
@@ -200,7 +212,7 @@ runtime the tool needs Node.js 18 or later and no npm packages.
 Build the package as described in [Build the Debian Package](#build-the-debian-package), then install it with APT, which also installs its dependencies:
 
 ```bash
-sudo apt-get install -f ./kvm-config-tool_*.deb
+sudo apt-get install -f ./output/kvm-config-tool_*.deb
 ```
 
 To launch the tool, run `sudo kvm-config-tool` (see [Starting the Tool](#starting-the-tool)). The application opens in an embedded WebKit2GTK window (no browser required).

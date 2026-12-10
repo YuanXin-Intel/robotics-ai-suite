@@ -3,10 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 
 PACKAGE_NAME = kvm-config-tool
-VERSION      = 1.0.0
+# The package version is defined by the top entry of debian/changelog.
+VERSION     := $(shell sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' debian/changelog)
 ARCH         = amd64
-DEB_DIR      = $(PACKAGE_NAME)_$(VERSION)_$(ARCH)
-DEB_FILE     = $(DEB_DIR).deb
+DEB_FILE     = $(PACKAGE_NAME)_$(VERSION)_$(ARCH).deb
+OUTPUT_DIR   = output
 INSTALL_DIR  = /usr/share/$(PACKAGE_NAME)
 
 .PHONY: all build deb clean install uninstall
@@ -17,45 +18,27 @@ all: build
 build:
 	npm install && npm run build
 
-## Build the Debian package (runs build first)
-deb: build
-	rm -rf $(DEB_DIR)
-	mkdir -p $(DEB_DIR)/DEBIAN
-	mkdir -p $(DEB_DIR)$(INSTALL_DIR)
-	mkdir -p $(DEB_DIR)/usr/bin
-
-	# Application files: pre-built frontend + dependency-free Node.js backend.
-	# node_modules/ is build-time only and must not be shipped (it pulls in
-	# vite/esbuild/rollup binaries that are flagged by binary scanners).
-	cp -r _build $(DEB_DIR)$(INSTALL_DIR)/
-	install -d $(DEB_DIR)$(INSTALL_DIR)/server
-	install -m 644 server/api.mjs server/index.mjs $(DEB_DIR)$(INSTALL_DIR)/server/
-	install -m 755 open_ui.py $(DEB_DIR)$(INSTALL_DIR)/
-	@if [ -e $(DEB_DIR)$(INSTALL_DIR)/node_modules ]; then \
-		echo "ERROR: node_modules must not be packaged" >&2; exit 1; fi
-
-	# Packaging metadata
-	cp debian/control  $(DEB_DIR)/DEBIAN/control
-	cp debian/postinst $(DEB_DIR)/DEBIAN/postinst
-	cp debian/prerm    $(DEB_DIR)/DEBIAN/prerm
-	chmod 755 $(DEB_DIR)/DEBIAN/postinst $(DEB_DIR)/DEBIAN/prerm
-
-	# Launcher
-	install -m 755 debian/$(PACKAGE_NAME) $(DEB_DIR)/usr/bin/$(PACKAGE_NAME)
-
-	dpkg-deb --build --root-owner-group $(DEB_DIR)
+## Build the Debian package with dpkg-buildpackage; results are placed in $(OUTPUT_DIR)/
+## (needs dpkg-dev and debhelper, Node.js >= 20 and network access for npm ci)
+deb:
+	dpkg-buildpackage -b -us -uc
+	mkdir -p $(OUTPUT_DIR)
+	mv ../$(PACKAGE_NAME)_$(VERSION)_$(ARCH).deb \
+	   ../$(PACKAGE_NAME)_$(VERSION)_$(ARCH).buildinfo \
+	   ../$(PACKAGE_NAME)_$(VERSION)_$(ARCH).changes $(OUTPUT_DIR)/
 	@echo ""
-	@echo "Package built: $(DEB_FILE)"
-	@echo "Install with:  sudo apt-get install -f ./$(DEB_FILE)"
+	@echo "Package built: $(OUTPUT_DIR)/$(DEB_FILE)"
+	@echo "Install with:  sudo apt-get install -f ./$(OUTPUT_DIR)/$(DEB_FILE)"
 
-## Install directly without deb packaging
-install: build
-	install -d $(DESTDIR)$(INSTALL_DIR)
-	cp -r _build $(DESTDIR)$(INSTALL_DIR)/
-	install -d $(DESTDIR)$(INSTALL_DIR)/server
+## Install the built frontend and backend (run "make build" first).
+## Used by dh_auto_install, which sets DESTDIR to the package staging directory.
+install:
+	@test -f _build/index.html || { echo "ERROR: _build/ not found; run 'make build' first." >&2; exit 1; }
+	install -d $(DESTDIR)$(INSTALL_DIR)/_build $(DESTDIR)$(INSTALL_DIR)/server $(DESTDIR)/usr/bin
+	cp -r _build/. $(DESTDIR)$(INSTALL_DIR)/_build/
 	install -m 644 server/api.mjs server/index.mjs $(DESTDIR)$(INSTALL_DIR)/server/
 	install -m 755 open_ui.py $(DESTDIR)$(INSTALL_DIR)/
-	install -m 755 debian/$(PACKAGE_NAME) $(DESTDIR)/usr/bin/$(PACKAGE_NAME)
+	install -m 755 packaging/$(PACKAGE_NAME) $(DESTDIR)/usr/bin/$(PACKAGE_NAME)
 
 ## Uninstall (direct install only)
 uninstall:
@@ -64,5 +47,6 @@ uninstall:
 
 ## Remove build artifacts
 clean:
-	rm -rf _build node_modules
-	rm -rf $(DEB_DIR) $(DEB_FILE)
+	rm -rf _build node_modules $(OUTPUT_DIR)
+	rm -rf debian/.debhelper debian/$(PACKAGE_NAME) debian/files \
+	       debian/*.substvars debian/*.debhelper.log debian/debhelper-build-stamp

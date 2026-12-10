@@ -5,6 +5,8 @@
 
 set -e
 
+#DEBHELPER#
+
 # Stop any running instance of the server
 pkill -f "/usr/share/kvm-config-tool/server/index.mjs" 2>/dev/null || true
 sleep 1
