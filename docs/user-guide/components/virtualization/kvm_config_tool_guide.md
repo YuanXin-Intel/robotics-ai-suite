@@ -19,7 +19,7 @@ CPU Topology is the foundation for the other two modules: VM setting uses the Gu
 ### System and Software Requirements
 
 - Ubuntu 22.04 or 24.04.
-- The embedded application window requires Python GObject, GTK 3, and WebKit2GTK runtime packages appropriate for your Ubuntu version. See the project [README](../README.md) for package names and installation instructions.
+- The embedded application window requires Python GObject, GTK 3, and WebKit2GTK runtime packages appropriate for your Ubuntu version. See the project [README](https://github.com/open-edge-platform/robotics-ai-suite/blob/main/src/components/virtualization/kvm-config-tool/README.md) for package names and installation instructions.
 
 ### Launching the Tool
 

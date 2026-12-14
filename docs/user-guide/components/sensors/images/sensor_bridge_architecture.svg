@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: bold; font-size: 32px; fill: #003c71; }
+      .sub-title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; letter-spacing: 0.5px; text-anchor: middle; }
+      .section-header { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: bold; font-size: 20px; fill: #003c71; }
+      .box-title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: bold; font-size: 17px; fill: #111111; }
+      .box-desc { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #555555; }
+      .box-text-bold { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: bold; font-size: 14px; fill: #111111; text-anchor: middle; }
+      .box-text-desc { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #555555; text-anchor: middle; }
+      .bullet-text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #111111; }
+      .why-title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: bold; font-size: 14px; fill: #ffffff; }
+      .why-bullet { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #222222; }
+      .bottom-bar-text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: bold; font-size: 13.5px; fill: #003c71; text-anchor: middle; }
+    </style>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#00a3a6" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0071c5" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="#ffffff" />
+
+  <!-- Title -->
+  <text x="30" y="50" class="title">Sensor Bridge w/ Sensor Fusion</text>
+
+  <!-- Blue Top Banner -->
+  <rect x="30" y="75" width="1140" height="24" rx="4" fill="#e5f0f8" />
+  <text x="600" y="92" class="box-text-bold" style="fill: #003c71; font-size: 12px;">
+    SENSOR BRIDGE – END-TO-END SOLUTION: <tspan font-weight="normal" fill="#333333">Sensors ➔ Altera Agilex™ 5 FPGA ➔ 10GbE ➔ Intel Panther Lake host</tspan>
+  </text>
+
+  <!-- Columns Headers -->
+  <!-- Sensors -->
+  <rect x="30" y="108" width="270" height="24" rx="12" fill="#00a3a6" />
+  <text x="165" y="125" class="sub-title">SENSORS</text>
+
+  <!-- Sensor Bridge Altera Agilex -->
+  <rect x="357" y="108" width="396" height="24" rx="12" fill="#005b94" />
+  <text x="555" y="125" class="sub-title">SENSOR BRIDGE · ALTERA AGILEX™ 5 FPGA</text>
+
+  <!-- 10GbE Pill -->
+  <rect x="765" y="108" width="65" height="24" rx="12" fill="#00a3e0" />
+  <text x="797.5" y="125" class="sub-title">10GbE</text>
+
+  <!-- Intel Panther Lake Host -->
+  <rect x="842" y="108" width="328" height="24" rx="12" fill="#082040" />
+  <text x="1006" y="125" class="sub-title">INTEL PANTHER LAKE HOST</text>
+
+  <!-- === COLUMN 1: Sensors Box === -->
+  <rect x="30" y="140" width="270" height="195" rx="8" fill="#f4f7f6" stroke="#d3dcdb" stroke-width="1.5" />
+  <text x="50" y="170" class="box-title">Sensors</text>
+  
+  <!-- Bullet 1: Cameras -->
+  <circle cx="55" cy="201" r="6" fill="#00a3e0" />
+  <text x="72" y="206" class="bullet-text" font-weight="bold">Cameras <tspan font-weight="normal" fill="#555555">· MIPI CSI-2</tspan></text>
+  
+  <!-- Bullet 2: Radar -->
+  <circle cx="55" cy="236" r="6" fill="#003c71" />
+  <text x="72" y="241" class="bullet-text" font-weight="bold">Radar <tspan font-weight="normal" fill="#555555">· Ethernet</tspan></text>
+
+  <!-- Bullet 3: 3D LiDAR -->
+  <circle cx="55" cy="271" r="6" fill="#0071c5" />
+  <text x="72" y="276" class="bullet-text" font-weight="bold">3D LiDAR <tspan font-weight="normal" fill="#555555">· Ethernet</tspan></text>
+
+  <!-- Bullet 4: IMU -->
+  <circle cx="55" cy="306" r="6" fill="#a47ec6" />
+  <text x="72" y="311" class="bullet-text" font-weight="bold">IMU <tspan font-weight="normal" fill="#555555">· dToF · Audio</tspan></text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="300" y1="237.5" x2="352" y2="237.5" stroke="#00a3a6" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+
+
+  <!-- === COLUMN 2: Sensor Bridge Box === -->
+  <rect x="357" y="140" width="396" height="195" rx="8" fill="#f8f9f0" stroke="#a3b86c" stroke-width="1.5" />
+  <text x="377" y="170" class="box-title">Sensor Bridge</text>
+  <text x="377" y="190" class="box-desc">FPGA IP: aggregation, pre-processing, time sync</text>
+
+  <!-- Inner Box A: Aggregate -->
+  <rect x="372" y="210" width="112" height="110" rx="6" fill="#ffffff" stroke="#cccccc" stroke-width="1" />
+  <text x="428" y="248" class="box-text-bold">Aggregate</text>
+  <text x="428" y="270" class="box-text-desc">Multi-sensor</text>
+  <text x="428" y="286" class="box-text-desc">ingest</text>
+
+  <!-- Inner Box B: Pre-process -->
+  <rect x="499" y="210" width="112" height="110" rx="6" fill="#fffcf0" stroke="#f2cf7f" stroke-width="1.5" />
+  <text x="555" y="248" class="box-text-bold">Pre-process</text>
+  <text x="555" y="270" class="box-text-desc" style="fill: #8a6d29; font-weight: 500;">ISP · format</text>
+  <text x="555" y="286" class="box-text-desc" style="fill: #8a6d29; font-weight: 500;">conversion</text>
+
+  <!-- Inner Box C: Time-sync -->
+  <rect x="626" y="210" width="112" height="110" rx="6" fill="#fbf7fc" stroke="#d5c4e4" stroke-width="1.5" />
+  <text x="682" y="248" class="box-text-bold">Time-sync</text>
+  <text x="682" y="272" class="box-text-desc" style="fill: #7c5d99; font-weight: 500;">HW timestamping</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="753" y1="237.5" x2="834" y2="237.5" stroke="#0071c5" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+
+  <!-- === COLUMN 3: Main Compute Box === -->
+  <rect x="842" y="140" width="328" height="195" rx="8" fill="#f0f5fa" stroke="#b2cbe3" stroke-width="1.5" />
+  <text x="858" y="170" class="box-title">Main compute</text>
+  <text x="858" y="190" class="box-desc">Sensor control + free compute for AI</text>
+
+  <!-- Inner Container: Sensor SDK -->
+  <rect x="858" y="203" width="296" height="54" rx="4" fill="#e8f7f5" stroke="#8fd1c5" stroke-width="1.5" />
+  <text x="1006" y="220" class="box-text-bold" style="font-size: 13px; fill: #007a78;">Sensor SDK</text>
+  <!-- Sub-sub-box 1: Control -->
+  <rect x="866" y="226" width="136" height="26" rx="3" fill="#ffffff" stroke="#8fd1c5" stroke-width="1" />
+  <text x="934" y="244" class="box-text-bold" style="font-size: 12px; fill: #222222;">Control</text>
+  <!-- Sub-sub-box 2: Data -->
+  <rect x="1010" y="226" width="136" height="26" rx="3" fill="#ffffff" stroke="#8fd1c5" stroke-width="1" />
+  <text x="1078" y="244" class="box-text-bold" style="font-size: 12px; fill: #222222;">Data</text>
+
+  <!-- Inner Box: Critical Control -->
+  <rect x="858" y="261" width="296" height="30" rx="4" fill="#e5f0f8" stroke="#a2c4e6" stroke-width="1" />
+  <text x="1006" y="281" class="box-text-bold" style="font-size: 13px; fill: #003c71;">Critical control</text>
+
+  <!-- Inner Box: AI inference -->
+  <rect x="858" y="295" width="296" height="30" rx="4" fill="#e5f0f8" stroke="#a2c4e6" stroke-width="1" />
+  <text x="1006" y="315" class="box-text-bold" style="font-size: 13px; fill: #003c71;">AI inference · CPU / GPU / NPU</text>
+
+
+  <!-- === WHY IT MATTERS SECTION === -->
+  <text x="30" y="375" class="section-header">Why it matters: compute offload</text>
+
+  <!-- Why Box 1: Offload -->
+  <rect x="30" y="395" width="350" height="205" rx="6" fill="#ffffff" stroke="#dddddd" stroke-width="1" />
+  <rect x="30" y="395" width="350" height="36" rx="0" fill="#0071c5" style="clip-path: inset(0px 0px 0px 0px round 6px 6px 0px 0px);" />
+  <text x="45" y="418" class="why-title">OFFLOAD</text>
+  <!-- Bullets Box 1 -->
+  <circle cx="50" cy="455" r="2.5" fill="#333333" />
+  <text x="65" y="459" class="why-bullet" font-weight="bold">Multi-sensor aggregation in FPGA</text>
+  <text x="65" y="475" class="why-bullet" fill="#555555">hardware</text>
+
+  <circle cx="50" cy="505" r="2.5" fill="#333333" />
+  <text x="65" y="509" class="why-bullet" font-weight="bold">Pre-processing / ISP before data reaches</text>
+  <text x="65" y="525" class="why-bullet" fill="#555555">the host</text>
+
+  <circle cx="50" cy="555" r="2.5" fill="#333333" />
+  <text x="65" y="559" class="why-bullet" font-weight="bold">Hardware-timestamped, synchronised</text>
+  <text x="65" y="575" class="why-bullet" fill="#555555">streams</text>
+
+  <!-- Why Box 2: Free Up Main Compute -->
+  <rect x="410" y="395" width="350" height="205" rx="6" fill="#ffffff" stroke="#dddddd" stroke-width="1" />
+  <rect x="410" y="395" width="350" height="36" rx="0" fill="#00a3a6" style="clip-path: inset(0px 0px 0px 0px round 6px 6px 0px 0px);" />
+  <text x="425" y="418" class="why-title">FREE UP MAIN COMPUTE</text>
+  <!-- Bullets Box 2 -->
+  <circle cx="430" cy="455" r="2.5" fill="#333333" />
+  <text x="445" y="459" class="why-bullet" font-weight="bold">CPU cycles freed from sensor ingest</text>
+
+  <circle cx="430" cy="495" r="2.5" fill="#333333" />
+  <text x="445" y="499" class="why-bullet" font-weight="bold">Headroom for real-time control loops</text>
+
+  <circle cx="430" cy="535" r="2.5" fill="#333333" />
+  <text x="445" y="539" class="why-bullet" font-weight="bold">More capacity for AI inference</text>
+
+  <!-- Why Box 3: System Benefits -->
+  <rect x="790" y="395" width="380" height="205" rx="6" fill="#ffffff" stroke="#dddddd" stroke-width="1" />
+  <rect x="790" y="395" width="380" height="36" rx="0" fill="#7f63b1" style="clip-path: inset(0px 0px 0px 0px round 6px 6px 0px 0px);" />
+  <text x="805" y="418" class="why-title">SYSTEM BENEFITS</text>
+  <!-- Bullets Box 3 -->
+  <circle cx="810" cy="455" r="2.5" fill="#333333" />
+  <text x="825" y="459" class="why-bullet" font-weight="bold">Standard 10GbE link to the host</text>
+
+  <circle cx="810" cy="495" r="2.5" fill="#333333" />
+  <text x="825" y="499" class="why-bullet" font-weight="bold">Scales across camera, radar, LiDAR, IMU</text>
+
+  <circle cx="810" cy="535" r="2.5" fill="#333333" />
+  <text x="825" y="539" class="why-bullet" font-weight="bold">ROS 2 / OpenVINO / PyTorch ready</text>
+
+
+  <!-- Bottom Banner Bar (excluding technical footers) -->
+  <rect x="30" y="615" width="1140" height="30" rx="4" fill="#e5f0f8" />
+  <text x="600" y="635" class="bottom-bar-text">Offloading sensor aggregation and pre-processing lets the main compute focus on critical control and AI</text>
+
+</svg>
